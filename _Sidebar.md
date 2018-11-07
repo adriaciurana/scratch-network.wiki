@@ -8,7 +8,7 @@
     * Activaciones
     * DropOut
     * OneHotEncoder
-    * Operaciones (+, -, *, /)
+    * Op (+, -, *, /)
     * Flatten
     * Reshape
     * Custom
