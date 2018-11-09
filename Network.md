@@ -47,7 +47,7 @@ net.compile(inputs=[...], outputs=[...], losses=[...], metrics=[...], optimizer=
 
 A este método es necesario pasarle las entradas que tendrá la red, las salidas, las funciones de perdida y las métricas y el optimizador que se usarán en el proceso de aprendizaje. Veamos el siguiente ejemplo:
 
-```
+```python
 l1 = net.Node("MSE", MSE)
 l2 = net.Node("MSE", MSE)
 m1 = net.Node("Accuracy", Accuracy)
