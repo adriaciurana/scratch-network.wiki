@@ -12,10 +12,12 @@ Para empezar a crear la red neuronal debemos crear un objeto Network:
 net = Network()
 ```
 
-Para crear capas se debe usar el método ```net.Node```. Este permite crear un nodo y poder relacionarlo con otros nodos:
+Para crear capas se debe usar el método ```net.Node```, ```net.add``` o ```net(...)``` (todos equivalentes). Este permite crear un nodo y poder relacionarlo con otros nodos:
 
 ```python
 node = net.Node('nombre', Layer, ...)
+node = net.add('nombre', Layer, ...)
+node = net('nombre', Layer, ...)
 ```
 
 Podemos usar el método ```__call__```, para unir el nodo anterior a siguiente o de lo contrario podemos usar los metodos ```addPrev```, ```addNext```. 
