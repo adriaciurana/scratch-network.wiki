@@ -15,9 +15,9 @@ net = Network()
 Para crear capas se debe usar el método ```net.Node```, ```net.add``` o ```net(...)``` (todos equivalentes). Este permite crear un nodo y poder relacionarlo con otros nodos:
 
 ```python
-node = net.Node('nombre', Layer, ...)
-node = net.add('nombre', Layer, ...)
-node = net('nombre', Layer, ...)
+node = net.Node(Layer, 'nombre', ...)
+node = net.add(Layer, 'nombre', ...)
+node = net(Layer, 'nombre', ...)
 ```
 
 Podemos usar el método ```__call__```, para unir el nodo anterior a siguiente o de lo contrario podemos usar los metodos ```addPrev```, ```addNext```. 
@@ -28,14 +28,14 @@ Algunos ejemplos de las capas más representativas y como conectarlas:
 
 ```python
 # Creando nodos y haciendo uso del método __call__
-x1 = net.Node("Input", Input, [28, 28, 1])
-x2 = net.Node("Convolucion", Conv2D, num_filters=32, kernel_size=(3,3))(x1)
+x1 = net.Node(Input, "Input", [28, 28, 1])
+x2 = net.Node(Conv2D, "Convolucion", num_filters=32, kernel_size=(3,3))(x1)
 
 # Creando nodos únicamente
-x3 = net.Node("ReLU", ReLU)
-x4 = net.Node("Pooling2D", Pooling2D, 'max', (5, 5), (1, 1), 'valid')
+x3 = net.Node(ReLU, "ReLU")
+x4 = net.Node(Pooling2D, "Pooling2D", 'max', (5, 5), (1, 1), 'valid')
 
-# Creando la relacion x2->x3, x3->x4
+# Creando la relación x2->x3, x3->x4
 x3.addPrev(x2).addNext(x4)
 ```
 
@@ -50,9 +50,9 @@ net.compile(inputs=[...], outputs=[...], losses=[...], metrics=[...], optimizer=
 A este método es necesario pasarle las entradas que tendrá la red, las salidas, las funciones de perdida y las métricas y el optimizador que se usarán en el proceso de aprendizaje. Veamos el siguiente ejemplo:
 
 ```python
-l1 = net.Node("MSE", MSE)
-l2 = net.Node("MSE", MSE)
-m1 = net.Node("Accuracy", Accuracy)
+l1 = net.Node(MSE, "MSE")
+l2 = net.Node(MSE, "MSE")
+m1 = net.Node(Accuracy, "Accuracy")
 
 net.compile(
 	inputs=[x], 
@@ -101,8 +101,8 @@ Una vez nuestra red esta entrenada podemos usar el método ```net.predict(X)``` 
 
 Existen otros métodos interesantes dentro de ```Network```:
 
-- ```net.get_losses()``` devuelve el valor de las losses del el ultimo forward.
-- ```net.get_metrics()``` devuelve el valor de las métricas del el ultimo forward.
+- ```net.get_losses()``` devuelve el valor de las losses del ultimo forward.
+- ```net.get_metrics()``` devuelve el valor de las métricas del ultimo forward.
 - ```net.monitoring()``` imprime una simple monitorizacion del ultimo forward.
 - ```net.plot(filename)``` permite crear una imagen que representa el grafo de la red.
 - ```net.get_weights(label)``` devuelve los pesos a partir del label de un nodo. 
