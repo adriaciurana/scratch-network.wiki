@@ -84,12 +84,30 @@ Usar el metodo ``` net.fit(X, Y, epochs, batch_size, ...)```, este método se en
 Aunque este método permite muchas más opciones que nos permitirán tener una mejor gestión de lo que sucede en el proceso de aprendizaje:
 
 - Usar Xval y Yval como conjuntos de validación dentro del entrenamiento.
-- Se pueden definir distintos parámetros como:
-  - shuffle: mezcla tanto los datos de training como los de validación.
-  - iterations: define un máximo de iteraciones.
-    - training: máximo de iteraciones para el training.
-    - validation: máximo de iteraciones para la validación.
+- shuffle: mezcla tanto los datos de training como los de validación.
+- iterations: define un máximo de iteraciones.
+  - training: máximo de iteraciones para el training.
+  - validation: máximo de iteraciones para la validación.
 - Usar una lista de callbacks que permitirán realizar distintas operaciones en la red justo antes de realizar el entrenamiento del batch o posterior al entrenamiento. Se destaca el PrettyMonitor como monitor para ver el aprendizaje de la red.
+
+```python
+iterations = {
+	'training': 1000,
+	'validation': 1,
+}
+callbacks = [PrettyMonitor(PrettyMonitor.TRAINING, 1), PrettyMonitor(PrettyMonitor.VALIDATION)]
+net.fit(
+	X={'Input': images_train}, 
+	Y={'Label': labels_train}, 
+	epochs=10, 
+	batch_size=128, 
+	Xval={'Input': images_train}, 
+	Yval={'Label': labels_train}, 
+	shuffle=True, 
+	iterations=iterations,
+	callbacks=callbacks)
+```
+
 
 También se tiene acceso a los métodos ```net.validation_batch(X, Y)``` y ```net.test_batch(X, Y)``` que permitirán ejecutar la red en un modo de no aprendizaje pero que si calcularán tanto las funciones de perdida (losses) como las métricas.
 
