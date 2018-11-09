@@ -24,7 +24,7 @@ De esta forma podemos crear el grafo que nos interese con bifurcaciones, uniones
 
 Algunos ejemplos de las capas más representativas y como conectarlas:
 
-```
+```python
 # Creando nodos y haciendo uso del método __call__
 x1 = net.Node("Input", Input, [28, 28, 1])
 x2 = net.Node("Convolucion", Conv2D, num_filters=32, kernel_size=(3,3))(x1)
